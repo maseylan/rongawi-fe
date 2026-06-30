@@ -22,6 +22,7 @@ export default function ConversationList() {
     isOpen: false,
     id: null,
   });
+  const [logoutModal, setLogoutModal] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const logout = useLogout();
@@ -174,7 +175,7 @@ export default function ConversationList() {
             </button>
 
             <button
-              onClick={logout}
+              onClick={() => setLogoutModal(true)}
               className="w-full flex items-center gap-3 px-3 py-2 rounded-full text-sm text-[#9aa0a6] hover:bg-[#1e1f20] hover:text-red-400 transition-colors cursor-pointer"
             >
               <LogOut size={16} />
@@ -222,8 +223,32 @@ export default function ConversationList() {
          }
        >
          Apakah Anda yakin ingin menghapus percakapan ini? Tindakan ini tidak dapat dibatalkan.
-       </Modal>
-     </>
+        </Modal>
+
+        <Modal
+          isOpen={logoutModal}
+          onClose={() => setLogoutModal(false)}
+          title="Keluar"
+          footer={
+            <>
+              <button
+                onClick={() => setLogoutModal(false)}
+                className="px-4 py-2 rounded-full text-sm text-[#9aa0a6] hover:text-[#e3e3e3] transition-colors"
+              >
+                Batal
+              </button>
+              <button
+                onClick={logout}
+                className="px-4 py-2 rounded-full text-sm bg-red-500 hover:bg-red-600 text-white font-medium transition-colors"
+              >
+                Keluar
+              </button>
+            </>
+          }
+        >
+          Apakah Anda yakin ingin keluar dari akun ini?
+        </Modal>
+      </>
 
   );
 }
