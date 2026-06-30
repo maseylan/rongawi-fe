@@ -4,8 +4,9 @@ import { useState, useCallback, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useSSE } from './useSSE';
 import { chatService } from '@/services/chatService';
-import { ChatMessage, StreamOptions, AIProvider, ModelVersion } from '@/types';
+import { ChatMessage, StreamOptions } from '@/types';
 import { generateId } from '@/lib/utils';
+import { useChatStore } from '@/store/chatStore';
 
 export function useChat(initialConversationId?: string) {
   const queryClient = useQueryClient();
@@ -16,8 +17,7 @@ export function useChat(initialConversationId?: string) {
   const [conversationId, setConversationId] = useState<string | undefined>(
     initialConversationId
   );
-  const [selectedModel, setSelectedModel] = useState<AIProvider>('claude');
-  const [selectedVersion, setSelectedVersion] = useState<ModelVersion>('claude-sonnet-4-6');
+  const { selectedModel, selectedVersion, setSelectedModel, setSelectedVersion } = useChatStore();
 
   // ─── Reset messages saat pindah conversation ───
   useEffect(() => {
