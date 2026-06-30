@@ -6,7 +6,6 @@ import { useSSE } from './useSSE';
 import { chatService } from '@/services/chatService';
 import { ChatMessage, StreamOptions, AIProvider, ModelVersion } from '@/types';
 import { generateId } from '@/lib/utils';
-import { useChatStore } from '@/store/chatStore';
 
 export function useChat(initialConversationId?: string) {
   const queryClient = useQueryClient();
@@ -95,10 +94,6 @@ const sendMessage = useCallback(
     const aiMsgId = generateId();
     setIsStreaming(true);
 
-    if (conversationId) {
-      useChatStore.getState().setProcessing(conversationId, true);
-    }
-
     console.log('[useChat] calling connect → files:', files?.length ?? 0);
 
     connect(
@@ -110,11 +105,10 @@ const sendMessage = useCallback(
         files   // ← pastikan ini
       },
       {
-         onInit: (newConvId) => {
-           setConversationId(newConvId);
-           useChatStore.getState().setProcessing(newConvId, true);
-           queryClient.invalidateQueries({ queryKey: ['conversations'] });
-         },
+        onInit: (newConvId) => {
+          setConversationId(newConvId);
+          queryClient.invalidateQueries({ queryKey: ['conversations'] });
+        },
         onScraping: (urls) => {
           setMessages(prev =>
             prev.map(m => m.streaming
@@ -144,44 +138,35 @@ const sendMessage = useCallback(
             prev.map(m => m.streaming ? { ...m, content: m.content + text } : m)
           );
         },
-         onDone: () => {
-           setMessages(prev =>
-             prev.map(m => m.streaming ? { ...m, streaming: false } : m)
-           );
-           setIsStreaming(false);
-           if (conversationId) {
-             useChatStore.getState().setProcessing(conversationId, false);
-           }
-           queryClient.invalidateQueries({ queryKey: ['conversations'] });
-         },
-         onError: (error) => {
-           setMessages(prev =>
-             prev.map(m => m.streaming
-               ? { ...m, content: `❌ Error: ${error}`, streaming: false }
-               : m
-             )
-           );
-           setIsStreaming(false);
-           if (conversationId) {
-             useChatStore.getState().setProcessing(conversationId, false);
-           }
-         }
+        onDone: () => {
+          setMessages(prev =>
+            prev.map(m => m.streaming ? { ...m, streaming: false } : m)
+          );
+          setIsStreaming(false);
+          queryClient.invalidateQueries({ queryKey: ['conversations'] });
+        },
+        onError: (error) => {
+          setMessages(prev =>
+            prev.map(m => m.streaming
+              ? { ...m, content: `❌ Error: ${error}`, streaming: false }
+              : m
+            )
+          );
+          setIsStreaming(false);
+        }
       }
     );
   },
   [isStreaming, conversationId, selectedModel, selectedVersion, connect, queryClient]
 );
 
-   const stopStreaming = useCallback(() => {
-     disconnect();
-     setMessages(prev =>
-       prev.map(m => m.streaming ? { ...m, streaming: false } : m)
-     );
-     setIsStreaming(false);
-     if (conversationId) {
-       useChatStore.getState().setProcessing(conversationId, false);
-     }
-   }, [disconnect, conversationId]);
+  const stopStreaming = useCallback(() => {
+    disconnect();
+    setMessages(prev =>
+      prev.map(m => m.streaming ? { ...m, streaming: false } : m)
+    );
+    setIsStreaming(false);
+  }, [disconnect]);
 
   const clearChat = useCallback(() => {
     setMessages([]);

@@ -38,30 +38,17 @@ export default function ChatWindow({ conversationId }: ChatWindowProps) {
   }
 
   return (
-    <div className="flex flex-col h-full bg-[#131314] relative overflow-hidden">
-      {/* Gemini-style glow effect when streaming - Refined Deep Blue Pulse */}
-      {(isStreaming || messages.length === 0) && (
-        <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-          <div className="absolute inset-0 bg-[#0D1B3E]/10 animate-pulse" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] rounded-full bg-[#0D1B3E]/50 animate-gemini-glow blur-[100px]" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[50%] h-[50%] rounded-full bg-blue-900/30 animate-gemini-glow [animation-delay:1s] blur-[80px]" />
-        </div>
-      )}
+    <div className="flex flex-col h-full bg-[#131314]">
 
       {/* Messages area */}
-      <div className="flex-1 overflow-y-auto relative z-10">
+      <div className="flex-1 overflow-y-auto">
         {messages.length === 0 ? (
-          // Empty state — Centered content
+          // Empty state — Gemini style centered
           <div className="flex flex-col items-center justify-center h-full gap-6 px-4">
-            <div className="relative">
-              <div className="absolute inset-0 bg-[#0D1B3E]/60 blur-3xl rounded-full animate-pulse scale-125" />
-              <div className="absolute inset-0 bg-blue-900/30 blur-2xl rounded-full animate-pulse scale-100" />
-              <div className="relative size-16 rounded-full bg-gradient-to-br from-[#8ab4f8] via-[#c084fc] to-[#f472b6] flex items-center justify-center">
-                <span className="text-white text-2xl font-bold">AI</span>
-              </div>
+            <div className="size-16 rounded-full bg-gradient-to-br from-[#8ab4f8] via-[#c084fc] to-[#f472b6] flex items-center justify-center">
+              <span className="text-white text-2xl font-bold">AI</span>
             </div>
             <div className="text-center">
-
               <h1 className="text-3xl font-medium text-[#e3e3e3] mb-2">
                 Halo, {conversationId ? 'lanjutkan percakapan' : 'ada yang bisa saya bantu?'}
               </h1>
@@ -92,7 +79,7 @@ export default function ChatWindow({ conversationId }: ChatWindowProps) {
       </div>
 
       {/* Input area — floating bottom */}
-      <div className="relative z-10 px-4 pb-4 max-w-3xl mx-auto w-full">
+      <div className="px-4 pb-4 max-w-3xl mx-auto w-full">
         {/* Model selector saat sudah ada pesan */}
         {messages.length > 0 && !conversationId && (
           <div className="mb-2 flex justify-center">
