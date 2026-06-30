@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useCallback } from 'react';
+import { MOCK_AI_RESPONSES, streamText } from '@/lib/mockData';
 
 interface SSECallbacks {
   onInit?: (conversationId: string) => void;
@@ -23,8 +24,31 @@ interface StreamPayload {
 export function useSSE() {
   const abortRef = useRef<AbortController | null>(null);
 
+  const runMockStream = async (payload: StreamPayload, callbacks: SSECallbacks, signal: AbortSignal) => {
+    const text = MOCK_AI_RESPONSES[Math.floor(Math.random() * MOCK_AI_RESPONSES.length)];
+    const convId = payload.conversationId ?? 'mock_conv_' + Date.now();
+    callbacks.onInit?.(convId);
+
+    for await (const chunk of streamText(text)) {
+      if (signal.aborted) return;
+      callbacks.onToken(chunk);
+    }
+
+    if (!signal.aborted) {
+      callbacks.onDone();
+    }
+  };
+
   const connect = useCallback(async (payload: StreamPayload, callbacks: SSECallbacks) => {
     if (abortRef.current) abortRef.current.abort();
+
+    const IS_MOCK = process.env.NEXT_PUBLIC_MOCK_MODE === 'true';
+    if (IS_MOCK) {
+      const controller = new AbortController();
+      abortRef.current = controller;
+      await runMockStream(payload, callbacks, controller.signal);
+      return;
+    }
 
     const controller = new AbortController();
     abortRef.current = controller;

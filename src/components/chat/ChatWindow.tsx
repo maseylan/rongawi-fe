@@ -45,8 +45,11 @@ export default function ChatWindow({ conversationId }: ChatWindowProps) {
         {messages.length === 0 ? (
           // Empty state — Gemini style centered
           <div className="flex flex-col items-center justify-center h-full gap-6 px-4">
-            <div className="size-16 rounded-full bg-gradient-to-br from-[#8ab4f8] via-[#c084fc] to-[#f472b6] flex items-center justify-center">
-              <span className="text-white text-2xl font-bold">AI</span>
+            <div className="relative flex items-center justify-center">
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[500px] rounded-full bg-[#191970] opacity-25 blur-[120px] animate-[pulse_3s_ease-in-out_infinite]" />
+              <div className="size-16 rounded-full bg-gradient-to-br from-[#8ab4f8] via-[#c084fc] to-[#f472b6] flex items-center justify-center relative z-10">
+                <span className="text-white text-2xl font-bold">AI</span>
+              </div>
             </div>
             <div className="text-center">
               <h1 className="text-2xl md:text-3xl font-medium text-[#e3e3e3] mb-2">
