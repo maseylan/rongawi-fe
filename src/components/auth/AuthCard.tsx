@@ -268,6 +268,7 @@ function LoginForm({ onSwitch }: { onSwitch: () => void }) {
   const { mutate: login, isPending, isError } = useLogin();
   const { register, handleSubmit, formState: { errors } } = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
+    defaultValues: { email: 'demo@rongawi.ai', password: 'password' },
   });
   const { shakeKey, trigger } = useShake();
 
