@@ -57,3 +57,25 @@ body {
 ::selection {
   background: rgba(138, 180, 248, 0.2);
 }
+
+@keyframes gemini-glow {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+    filter: blur(60px);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+    filter: blur(40px);
+  }
+}
+
+.animate-gemini-glow {
+  animation: gemini-glow 4s ease-in-out infinite;
+}
