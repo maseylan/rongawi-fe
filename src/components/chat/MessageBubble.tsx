@@ -111,7 +111,7 @@ export default function MessageBubble({ message }: { message: ChatMessage }) {
   if (isUser) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[70%] bg-[#2a2b2d] rounded-3xl rounded-br-lg px-5 py-3 text-sm text-[#e3e3e3] leading-relaxed whitespace-pre-wrap break-words">
+        <div className="max-w-[85%] sm:max-w-[70%] bg-[#2a2b2d] rounded-3xl rounded-br-lg px-5 py-3 text-sm text-[#e3e3e3] leading-relaxed whitespace-pre-wrap break-words">
           {message.content}
         </div>
       </div>

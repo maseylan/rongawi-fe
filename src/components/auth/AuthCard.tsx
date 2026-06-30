@@ -86,19 +86,19 @@ export default function AuthCard({ initialMode = 'login' }: { initialMode?: Auth
         {/* Animated gradient orbs */}
         <div className="absolute inset-0 pointer-events-none" aria-hidden>
           <div style={{
-            position:'absolute', top:'10%', left:'15%', width:'400px', height:'400px',
+            position:'absolute', top:'10%', left:'15%', width:'min(400px, 80vw)', height:'min(400px, 80vw)',
             borderRadius:'50%', filter:'blur(100px)', opacity:0.18,
             background:'radial-gradient(circle, #8ab4f8, transparent 70%)',
             animation:'float-a 8s ease-in-out infinite',
           }} />
           <div style={{
-            position:'absolute', bottom:'5%', right:'10%', width:'350px', height:'350px',
+            position:'absolute', bottom:'5%', right:'10%', width:'min(350px, 70vw)', height:'min(350px, 70vw)',
             borderRadius:'50%', filter:'blur(90px)', opacity:0.15,
             background:'radial-gradient(circle, #c084fc, transparent 70%)',
             animation:'float-b 10s ease-in-out infinite',
           }} />
           <div style={{
-            position:'absolute', top:'50%', left:'50%', width:'300px', height:'300px',
+            position:'absolute', top:'50%', left:'50%', width:'min(300px, 60vw)', height:'min(300px, 60vw)',
             borderRadius:'50%', filter:'blur(80px)', opacity:0.12,
             background:'radial-gradient(circle, #f472b6, transparent 70%)',
             animation:'float-c 12s ease-in-out infinite',
@@ -182,7 +182,7 @@ export default function AuthCard({ initialMode = 'login' }: { initialMode?: Auth
         </svg>
 
         <div className="w-full max-w-4xl relative z-10">
-          <div className="bg-[#1e1f20]/80 backdrop-blur-xl border border-[#3c3f43] rounded-3xl overflow-hidden flex flex-col md:flex-row min-h-[500px] shadow-2xl shadow-black/30">
+          <div className="bg-[#1e1f20]/80 backdrop-blur-xl border border-[#3c3f43] rounded-3xl overflow-hidden flex flex-col md:flex-row min-h-[min(500px,85vh)] shadow-2xl shadow-black/30">
 
             {/* Image panel */}
             <div className="relative w-full md:w-[45%] bg-gradient-to-br from-[#1a1c2e] to-[#131314] flex items-center justify-center p-8 md:p-12">

@@ -106,7 +106,7 @@ export default function InputArea({ onSend, onStop, isStreaming, disabled }: Inp
             disabled={disabled || isStreaming}
             onKeyDown={handleKeyDown}
             className={cn(
-              'w-full bg-transparent px-5 pt-4 pb-2 text-sm text-[#e3e3e3]',
+              'w-full bg-transparent px-4 md:px-5 pt-4 pb-2 text-sm text-[#e3e3e3]',
               'placeholder:text-[#6b7280] resize-none outline-none',
               'max-h-40 disabled:opacity-50'
             )}

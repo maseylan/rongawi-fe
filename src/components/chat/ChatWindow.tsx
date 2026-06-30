@@ -49,7 +49,7 @@ export default function ChatWindow({ conversationId }: ChatWindowProps) {
               <span className="text-white text-2xl font-bold">AI</span>
             </div>
             <div className="text-center">
-              <h1 className="text-3xl font-medium text-[#e3e3e3] mb-2">
+              <h1 className="text-2xl md:text-3xl font-medium text-[#e3e3e3] mb-2">
                 Halo, {conversationId ? 'lanjutkan percakapan' : 'ada yang bisa saya bantu?'}
               </h1>
               <p className="text-[#9aa0a6] text-sm">
@@ -69,7 +69,7 @@ export default function ChatWindow({ conversationId }: ChatWindowProps) {
             )}
           </div>
         ) : (
-          <div className="max-w-3xl mx-auto px-4 py-8 space-y-8">
+          <div className="max-w-3xl mx-auto px-3 sm:px-4 py-8 space-y-8">
             {messages.map(msg => (
               <MessageBubble key={msg.id} message={msg} />
             ))}
@@ -79,7 +79,7 @@ export default function ChatWindow({ conversationId }: ChatWindowProps) {
       </div>
 
       {/* Input area — floating bottom */}
-      <div className="px-4 pb-4 max-w-3xl mx-auto w-full">
+      <div className="px-3 sm:px-4 pb-4 max-w-3xl mx-auto w-full">
         {/* Model selector saat sudah ada pesan */}
         {messages.length > 0 && !conversationId && (
           <div className="mb-2 flex justify-center">
